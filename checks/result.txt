@@ -1,0 +1,11 @@
+cancellation windows: 21970
+cocycles: 27939
+commutator signs: 33
+finite cyclic marker tests: 397880
+late quotients at a known injury: 61560
+persistent affine residues: 29952
+signed-period checks: 77112
+stage pairs and quotient sizes: 5488
+translation tests: 3755
+two-sided inverses: 515
+PASS

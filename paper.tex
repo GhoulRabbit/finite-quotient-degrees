@@ -1,0 +1,474 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wa}{\mathfrak w}
+\newcommand{\aaD}{\mathfrak a}
+\newcommand{\ffD}{\mathfrak f}
+\newcommand{\bbD}{\mathfrak b}
+\newcommand{\up}{\mathcal C}
+\newcommand{\Act}{\mathcal A}
+\newcommand{\Sep}{\mathcal F}
+\newcommand{\Bnd}{\mathcal B}
+\newcommand{\Rf}{\operatorname{RF}}
+\newcommand{\wt}{\operatorname{WP}}
+\newcommand{\degT}{\operatorname{deg}_{\mathrm T}}
+\newcommand{\leT}{\leq_{\mathrm T}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\mathcal D}
+\newcommand{\nil}{\mathcal H}
+\newcommand{\lift}{\mathcal G}
+\newcommand{\ol}[1]{\overline{#1}}
+\hypersetup{pdftitle={Finding finite quotients and bounding their size},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finding finite quotients and bounding their size\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+{\small 16 December 2026 \quad Version 1.0}\par
+\end{center}
+
+\begin{center}\textbf{Abstract}\end{center}
+\noindent For a finitely generated residually finite group, we compare finding finite quotients that detect nonidentity words with bounding the orders of such quotients. When the word problem is decidable, we characterize both tasks up to uniform reductions. They are precisely the problems of choosing a surviving number in each of a sequence of rows with computably enumerable exclusions and of bounding the least surviving numbers, respectively. We show that the first problem determines the second, and identify the easiest and hardest separation problems for each possible bounding problem. For co-c.e.\ word problems we classify the joint possibilities for four prescribed computably enumerable Turing degrees, those of the word problem, a faithful permutation action, separation under a nonidentity promise, and an order bound. Two inequalities and a join equality suffice. In both theorems we construct two-generator torsion-free groups with a class-two nilpotent normal subgroup and infinite cyclic quotient. The same groups realize the prescribed computational problems with finite $p$-group targets for every prime $p$.
+
+\section{Four computations on a marked group}
+Suppose that a word $u$ in a finitely generated group survives in some group of order at most a million. We can list every multiplication table of that size or smaller, mark each table by images of the generators, and discard the markings that kill $u$. The remaining difficulty is to recognize a marking that respects \emph{every} relation of the given group. Even when the word problem is decidable, successive tests may leave us indefinitely with several candidates.
+
+There is also a difficulty in the other direction. Suppose we can find a finite image of each nonidentity word. To bound the orders needed on a ball, we would like to apply this procedure to every word on the ball and take a maximum. The procedure may wait forever on a word representing the identity. These two difficulties interact in a precise way.
+
+Fix a finite generating tuple for a residually finite group $G$. Write $\wt(G)$ for the set of words equal to $1$. A \emph{separator} of $u$ is a finite group $Q$, given by its table, and the generator images of a homomorphism $G\to Q$ in which $u$ survives. Restriction to the generated subgroup is effective. Write $\Rf_G(n)$ for the largest of the least orders of separators of nonidentity words of length at most $n$, taking the empty maximum to be $1$.
+
+For an oracle $X$, consider the following three tasks. We denote by $\Act(G),\Sep(G),\Bnd(G)$ the respective sets of Turing degrees of oracles which suffice.
+\begin{itemize}
+\item A faithful action of $G$ on $\N$ is given by $X$-computable permutations for the generators. Their inverses can be found by search.
+\item An $X$-algorithm finds a separator on every input $u\notin\wt(G)$. There is no requirement on identity inputs. We call this \emph{promised separation}.
+\item An $X$-algorithm computes a total function $b$ such that $\Rf_G(n)\le b(n)$ for every $n$.
+\end{itemize}
+We write $\Sep_p,\Bnd_p$ for the variants with finite $p$-groups. A superscript $\mathrm{unif}$ on these two symbols will mean that the prime is supplied as an additional input. A uniform bound takes both $n$ and $p$ as inputs. A change of generating tuple preserves the degree sets by fixed word substitutions and linear rescaling of length.
+
+\subsection{Choice and size}
+First suppose that $\wt(G)$ is decidable. A solution of the separation problem is now an ordinary total function. We use a dummy symbol on identities. Write $\mathsf{Find}(G)$ for the set of these solutions and $\mathsf{Bound}(G)$ for the set of all bounds as above. Two such sets are \emph{Medvedev equivalent} if a single oracle procedure in each direction transforms every solution on one side into a solution on the other \cite{Med}. This compares concrete ways of solving the problems even when neither has a solution of least Turing degree.
+
+Let $E_n\subseteq\N$ be nonempty sets with a uniform enumeration of their complements. An enumerator may cross out any number of candidates on any row at any stage, subject to leaving at least one candidate on each row. Write
+\[
+ P=\prod_{n\in\N}E_n,\qquad
+ \mathsf{Maj}(P)=\{g\in\N^{\N}:\forall n\quad g(n)\ge\min E_n\}.
+\]
+A member of $P$ selects a surviving number on every row. A member of $\mathsf{Maj}(P)$ gives a finite interval meeting each row. Products of this type are homogeneous mass problems in the terminology of \cite{HK}. We require uniform enumerability of the coordinate exclusions and allow infinite rows.
+
+\begin{theorem}\label{product}
+Up to Medvedev equivalence in each component, the pairs
+\[
+  \bigl(\mathsf{Find}(G),\mathsf{Bound}(G)\bigr)
+\]
+for finitely generated residually finite groups with decidable word problem are exactly the pairs $(P,\mathsf{Maj}(P))$ above.
+
+Every pair has a two-generator torsion-free representative that is nilpotent of class two by infinite cyclic and residually $p$ for every prime $p$. In this representative the equivalences also hold for separation by finite $p$-groups and bounds on their orders, both for a fixed prime and uniformly with the prime as input. In all the equivalences one query per input suffices in each direction for choice and separation. For bounds, finitely many queries determined before any answers arrive suffice.
+\end{theorem}
+
+One direction has a short proof. Take one row for each word. On a nonidentity row list formal finite group tables with markings in order of increasing size, and within a size in a fixed computable order. Use standard domains and no repetitions. Cross out tables which kill the word or fail any relation. The latter failures can be enumerated because $\wt(G)$ is decidable. On identity rows keep just the dummy code $0$. This identifies separation with choice. A bound on the order gives a bound on the codes by counting all marked tables up to that order. Conversely, a bound on the first surviving code gives an order bound by inspecting that finite prefix. Take the maximum over each finite ball.
+
+The converse is the substance of the theorem. We must recover a choice from \emph{any} separating image, however large, while a single choice on a row must let us separate \emph{every} nonzero expression on that row. In Section~\ref{choices} one fixed word per row will suffice to read the choice. Its image will start a finite sequence ending at the identity. Every change between neighboring terms certifies a surviving index.
+
+For example, in a standard enumeration $(\varphi_n)$ of partial computable functions put $E_n=\{0,1\}$ and delete $\varphi_n(n)$ if it converges to a bit. The constant function $1$ bounds the least choices. No computable function can select a surviving bit in every row, by considering its own index. The resulting group has a computable size bound and no computable separator algorithm. It has no least separation degree, as the necessity argument below shows. Section~\ref{intrinsic} will show that this binary example is the hardest possible separation problem with a computable order bound.
+
+\subsection{Four least degrees}
+Let $\up(\mathbf d)$ be the upper cone of degrees greater than or equal to $\mathbf d$. A degree is c.e.\ if it contains a computably enumerable set. We now prescribe four c.e.\ degrees without assuming decidability of the word problem. We impose existence of least degrees for these tasks only on the groups in this statement.
+
+\begin{theorem}\label{main}
+For four c.e.\ Turing degrees $\wa,\aaD,\ffD,\bbD$, the following are equivalent.
+\begin{enumerate}
+\item There is a finitely generated residually finite group $G$ with co-c.e.\ word problem satisfying
+\[
+ \degT\wt(G)=\wa,\qquad
+ (\Act(G),\Sep(G),\Bnd(G))=
+ \bigl(\up(\aaD),\up(\ffD),\up(\bbD)\bigr).
+\]
+\item The degrees satisfy
+\begin{equation}\label{joins}
+ \aaD\le\wa,\qquad \aaD\le\ffD,\qquad
+ \wa\vee\ffD=\wa\vee\bbD .
+\end{equation}
+\end{enumerate}
+When these conditions hold, $G$ may be chosen two-generated, torsion-free and an extension of a class-two nilpotent group by $\Z$. It is residually $p$ for every prime $p$, with
+\[
+ \Sep_p(G)=\Sep_p^{\mathrm{unif}}(G)=\Sep(G),\qquad
+ \Bnd_p(G)=\Bnd_p^{\mathrm{unif}}(G)=\Bnd(G).
+\]
+\end{theorem}
+
+If the word problem is decidable, the least degrees of separation and of a size bound must coincide whenever both exist. At the other extreme, when $\wa=\mathbf 0'$, the two degrees can be chosen independently, and the action degree can be any c.e.\ degree below the separation degree. For example, taking $\wa=\aaD=\ffD>\mathbf 0$ and $\bbD=\mathbf 0$ gives a group with a computable bound for each prime, uniformly, in which even a faithful action by computable permutations is impossible. Taking $\wa=\bbD>\mathbf 0$ and $\aaD=\ffD=\mathbf 0$ gives a promised separation algorithm and no computable size bound.
+
+\subsection{Previous work and conventions}
+Nies's Problem 15 in the Tianyuan problem list \cite{Tian} asks about co-c.e.\ word problems, effective residual finiteness and faithful actions by computable permutations. Morozov and Schupp \cite[Theorem 4.2]{MS} obtained a permutation obstruction at every nonzero c.e.\ truth-table degree. A Lean development \cite{GH} treats part (a) using a family of finite alternating groups. Darbinyan and Rauzy \cite[Appendix, Theorem 12.1]{DR} answered part (c) by constructing a residually finite example. They recover prime orders from a computable action. Our groups are torsion-free. A root of an element that moves a point must move that same point, and a single such test will recover the required degree.
+
+Rauzy \cite{Rau} exhibited a residually finite group with solvable word problem for which one cannot effectively find separators. Darbinyan \cite[Theorem 1.10]{DR} realized arbitrary c.e.\ degrees by dominant residual finiteness growth up to equivalence. Darbinyan and Rauzy \cite[Appendix, Theorem 11.1]{DR} obtained a computable upper bound with decidable word problem and no computable separation algorithm. The necessity argument for Theorem~\ref{main} implies that their example has no least separation degree. The classification here concerns the information required to compute \emph{some} majorant, leaving the degree of the exact minimum-order function open for the groups we construct.
+
+The input convention matters for the converse in \cite[Appendix, Lemma 11.2]{DR}. With a decision procedure for the word problem, the finite maximum argument applies. It also applies if the separator algorithm must halt on all inputs, since meaningless outputs on identities can be assigned a default size. Under the nonidentity promise of this paper the unrestricted converse fails. We give a short example in Section~\ref{example}. All three notions agree on what must be returned on a nonidentity word.
+
+\subsection{Why the join appears}
+We prove necessity for arbitrary least degrees, without an enumerability condition on those degrees. A word oracle computes the regular action, by using least representatives in a fixed enumeration and padding with fixed points if needed. Alternatively, enumerate the nonidentity words, find a separator for each, and take the disjoint union of the finite regular actions pulled back to $G$. To make the carrier effective, use a finite stage of dovetailing for each summand, inserting a fixed point at every stage and including all newly finished tables. This proves both inequalities for $\aaD$. A word oracle together with a separator algorithm computes an upper bound on each ball, giving $\bbD\le\wa\vee\ffD$.
+
+For the reverse inequality take an oracle $X$ of degree $\wa\vee\bbD$. It computes the word problem and a size bound. For each nonidentity word form the finite list of marked tables within its bound in which the formal word evaluates nontrivially. For an identity use a single dummy symbol. The product of these lists has a nonempty effectively closed subclass relative to $X$ consisting of genuine separators at every nondummy coordinate. Indeed, a marking is forbidden as soon as it fails a relation, and the relations can be listed using $X$. The finite lists allow an effective coding by a closed subclass of Cantor space.
+
+By cone avoidance \cite{JS}, if a set $F$ of degree $\ffD$ were not computable from $X$, we could choose a member $Y$ of this class with $F\not\leT X\oplus Y$. Here is the compactness argument. Starting with the given class, for each functional in turn take a nonempty relatively effectively closed subclass on which that functional fails to compute $F$ with oracle $X\oplus Y$. If it diverges on one input at one point, restrict to divergence on that input. A wrong answer persists on a cylinder. If neither restriction is possible, on each input the entire current class gives the same correct answer. Search for a finite cover of Cantor space by cylinders outside the class and cylinders witnessing convergence with one common output bit. Effective closedness and compactness make the search succeed, computing $F$ from $X$. Thus the restrictions are possible, and the intersection is nonempty. But $X\oplus Y$ finds separators, contradicting minimality of $\ffD$. This proves \eqref{joins}. The same argument works with words and primes paired as inputs. In particular, with a decidable word problem and a computable bound, the existence of a least separation degree would force it to be computable.
+
+\section{Prescribing central coordinates at factorial distances}\label{period}
+We need a two-generator group with space for countably many independent abelian computations. The classical construction of Hall \cite{Hall} places them in commutators of translates of one generator. A difficulty arises as soon as we ask for finite quotients. In a quotient in which the translating element has order $m$, the commutator at distance $d$ recurs at distance $d+m$. Declaring almost every other commutator trivial could destroy the very elements we want to detect. We leave the intervening distances free.
+
+Let $C$ be an abelian group with a specified sequence of generators $c_d$ for $d\ge1$. Use additive notation in $C$. Set $U=\bigoplus_{\Z}\Z e_i$ and define
+\[
+ \gamma(x,y)=\sum_{i<j}x_i y_j c_{j-i},\qquad
+ (c,x)(d,y)=(c+d+\gamma(x,y),x+y).
+\]
+Bilinearity gives the cocycle identity. The inverse of $(c,x)$ is $(-c+\gamma(x,x),-x)$. This defines a group $\nil(C)$ of class at most two. The simultaneous shift $e_i\mapsto e_{i+1}$ fixes $C$ and preserves $\gamma$. Form
+\[
+  \lift(C)=\nil(C)\rtimes\langle t\rangle,\qquad
+  a=(0,e_0),\qquad a_i=t^iat^{-i}.
+\]
+We take $[x,y]=xyx^{-1}y^{-1}$. Then $[a_i,a_{i+d}]=c_d$ for $d>0$. In particular $a,t$ generate $\lift(C)$. A presentation is obtained by taking the relations of $C$, making $C$ central, and adjoining just these commutator and shift relations. Indeed, moving $t$ to the right and sorting the $a_i$ in decreasing index gives an expression
+\begin{equation}\label{normal}
+ c\left(\prod_{i\text{ decreasing}}a_i^{x_i}\right)t^m
+\end{equation}
+of finite support. Its coordinates in the displayed construction are exactly $(c,x,m)$, proving uniqueness. The sorting algorithm yields a finite formal sum of the $c_d$ without deciding any equality in $C$. If $C$ is torsion-free then so is $\lift(C)$, by the successive projections to $\Z$ and $U$.
+
+We reserve the distances $d_j=(j+3)!$ for $j\in\N=\{0,1,\ldots\}$. At them use generators of a direct sum of countably many marked abelian groups, called blocks. At every other distance take an independent infinite cyclic generator. We assign variables to reserved distances by a computable tuple coding with a computable inverse whose code is at least each of its entries. Unused codes at reserved distances may stand for zero. The blocks will be torsion-free. Some will have infinite rank and will be described as subgroups of rational vector spaces. The free coordinates between the factorials ensure that the nilpotent subgroup has class exactly two.
+
+\begin{proposition}[Finite interpolation]\label{interpolate}
+Fix a prime $p$, an integer $e\ge1$ and a finite nonempty set $S$ of positive distances. Prescribe values $w_d\in R=\Z/p^e\Z$ on $S$. Suppose the assignment on reserved distances, extended by zero at all other reserved distances, respects every block relation. Then the prescribed values are realized in a finite $p$-group, with all other reserved distances mapping to zero. A table and a homomorphism are computable from this data under the stated hypothesis. The order bound depends effectively only on $p,e,S$.
+\end{proposition}
+
+\begin{proof}
+Choose $M=p^r>2\max S$ such that no signed residue of $S$ coincides with any signed reserved distance of a different absolute value. To see that this is effective, put $v=\max_{d\in S}v_p(d)$. Take $r>v$. Every factorial with valuation greater than $v$ is already excluded, since congruence preserves valuations less than $r$. The remaining factorials form a computably bounded initial segment. Enlarge $r$ to avoid collisions with this finite list. The signed residues of $S$ are distinct and nonzero.
+
+Put $I=\Z/M\Z$. Let $b:I\to R$ take value $w_d$ at the residue of $d\in S$ and zero elsewhere. On $R\times R^I$ use the same multiplication as above with form
+\[
+  \gamma_b(x,y)=\sum_{i,j\in I}x_i y_j b(j-i).
+\]
+Translation preserves this form. Adjoin a cyclic shift of order $M$ to obtain a group of order $M p^{e(M+1)}$. Send $a_i$ to the $i$th coordinate vector with central component zero and $t$ to the shift. The image of $c_d$ must be $b(d)-b(-d)$ in the central copy of $R$. This is the prescribed assignment at the reserved positions. At the remaining positions the $c_d$ have no relations to check, and on $S$ they too have the specified values. The presentation proves that this is a homomorphism. In particular, characteristic two causes no exception.
+\end{proof}
+
+The converse observation will often be useful. In a finite image of order $h$ one has
+\begin{equation}\label{tail}
+ h\mid d\ \Longrightarrow\ c_d\longmapsto 1.
+\end{equation}
+Indeed, $t^d$ then maps to $1$. Thus any variable with stage index $j\ge h$ in its code is invisible in this image.
+
+\begin{lemma}[Passing from coordinates to words]\label{transfer}
+For the groups just described the following procedures suffice, with the same oracle in each hypothesis and conclusion.
+\begin{enumerate}
+\item If nonzero expressions in single blocks can be recognized by a halting test on positive instances, then nonidentity words can be recognized in the same sense. Decision procedures also pass to words.
+\item Assume the nonzero test in (1). Suppose that, for a nonzero expression in one block, one can find a homomorphism to a cyclic $p$-group with finite support on its marked variables, detecting the expression. Then one can find $p$-group separators for nonidentity words.
+\item To bound the orders needed in (2), it suffices to compute for each formal block expression a finite list of pairs $(e,S)$, where $S$ is a finite set of positions. If the expression is nonzero, some homomorphism as in (2) must exist with exponent $p^e$ and support in $S$. There is no need to select a valid pair.
+\item Suppose a computable sequence of projections of $C$ to marked quotients separates $C$, with word problems in the projected coordinates uniformly decidable. Then $\lift(C)$ admits a computable faithful permutation action. The sequence and decision procedures here may both be relative to the given oracle.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use \eqref{normal}. A nonzero $m$ is detected by a cyclic group of $p$-power order larger than $|m|$. For $x\ne0$ kill the center and reduce the indices modulo a $p$-power larger than the diameter of the support. Reduce the coefficients modulo a $p$-power larger than the greatest absolute coefficient. The resulting finite direct sum with its cyclic shift is a $p$-group. These choices work without an oracle.
+
+For a central word, combine equal indices first. The free coordinates have elementary tests and cyclic separators. Only finitely many blocks occur. Dovetail the nonzero tests. In (2), wait until one test succeeds and run the separator procedure on that block alone. In the decidable case we can even select the first nonzero block in a fixed order. Apply Proposition~\ref{interpolate}, adding to $S$ \emph{every} distance appearing in the word and prescribing zero on the extra positions. This prevents an unintended free coordinate from canceling the desired value. For (3) perform the same enlargement for every candidate and take the maximum of the resulting numerical bounds. Taking a further maximum over the finite list of words of length at most $n$ gives the required total function, even when some words are identities.
+
+Finally each projection extends to the group by keeping $x,m$. The projected groups have uniformly decidable word problems, hence uniformly computable regular actions. They are infinite since the final $\Z$ survives. Their disjoint union is faithful by the normal form.
+\end{proof}
+
+\begin{remark}
+Projections to the individual blocks show residual $p$-finiteness abstractly whenever each nonzero block element has a cyclic $p$-detector of finite support. No effectivity of the choice is needed. The padding in (4) can always include the quotient killing the entire center and, for each ordinary free coordinate, its individual projection.
+\end{remark}
+
+\section{Realizing the whole choice problem}\label{choices}
+We prove the converse of Theorem~\ref{product}. Put $D_s=(s+2)!$. Each row $E_n$ will be encoded separately. All rows share the same sequence of integers that we construct first.
+
+\subsection{A change at a single position}
+Take independent symbols $x_0,x_1,\ldots$ on a row, with $z=x_0$. Suppose for a moment that we force $x_i=x_{i+1}$ whenever $i$ is crossed out. In a finite image detecting $z$ there must be a change somewhere, since eventually all the symbols vanish by \eqref{tail}. Conversely, given a surviving position $\lambda$, the assignment $x_i\mapsto\mathbf 1_{i\le\lambda}$ respects these equalities and detects $z$.
+
+There are two problems with this proposal. The equality of adjacent symbols would record exclusions in the word problem. Also, the assignment can kill many nonzero expressions, including $x_{\lambda+1}$ when it survives. We replace the equalities by divisibilities at increasing precisions, and we add independent offsets to the step function. A finite image can subtract the offsets at its own precision. Over the rationals the offsets prevent every unintended cancellation.
+
+For $j\ge1$ put $\rho(j)=1+v_2(j)$, where $v_2$ counts factors of $2$. For each prime $p$ form the $p$-adic integers
+\[
+ \beta_0(p)=0,\qquad
+ \beta_i(p)=\sum_{\substack{j\ge1\\\rho(j)=i}}p^{j^2}
+ \quad(i\ge1).
+\]
+Their residues modulo $p^e$ are computed by keeping $j^2<e$. Since $\rho(j)\le j$, we have $\beta_i(p)\in p^{i^2}\Z_p$ for $i\ge1$.
+
+\begin{lemma}\label{independent}
+For every prime $p$, the numbers $1,\beta_1(p),\beta_2(p),\ldots$ are linearly independent over $\mathbb Q$. More precisely, let $a_0,\ldots,a_r$ be integers, not all zero, and put $M=\max_i|a_i|$, $K=M+2^r$. Then
+\[
+ a_0+\sum_{i=1}^r a_i\beta_i(p)\not\equiv0
+       \pmod {p^{(K+1)^2}}.
+\]
+\end{lemma}
+\begin{proof}
+Set $a_i=0$ for $i>r$ and put
+$S_k=a_0+\sum_{1\le j\le k}a_{\rho(j)}p^{j^2}$.
+Under the opposite congruence, $p^{(k+1)^2}$ divides $S_k$ for every $k\le K$. For $M\le k\le K$,
+\[
+ |S_k|\le M(k+1)p^{k^2}<p^{(k+1)^2},
+\]
+since $M\le k<p^k$ and $k+1\le p^k$. Thus all these $S_k$ are zero. For every $1\le i\le r$ the interval $(M,K]$ contains a $j$ congruent to $2^{i-1}$ modulo $2^i$. Subtracting $S_{j-1}$ from $S_j$ gives $a_i=0$, leaving $a_0=0$ as well. Clearing denominators proves independence.
+\end{proof}
+
+By the Chinese remainder theorem choose $b_{i,s}$ in $[0,D_s^2)$ satisfying
+\[
+ b_{i,s}\equiv\beta_i(p)\pmod{p^{2v_p(D_s)}}
+ \quad\text{for every prime }p\mid D_s .
+\]
+These nonnegative integers are computable, with $b_{0,s}=0$. At any fixed order $h\ge1$ we have
+\begin{equation}\label{coherence}
+ b_{i,s}\equiv b_{i,h}\pmod h\quad(s\ge h),
+ \qquad b_{h,h}\equiv0\pmod h .
+\end{equation}
+The first assertion uses $h\mid D_h\mid D_s$. For the second, use $v_p(h)\le h^2$ and the divisibility of $\beta_h(p)$ for every prime dividing $h$.
+
+\subsection{The row and its finite images}
+Fix $n$ and work in the rational vector space with basis $x_i$ for $i\ge0$. Use the additive subgroup generated by all $x_i$ and by the following marked elements $u_{i,s}$ for $0\le i\le s$. If $i$ has been crossed out of $E_n$ by stage $s$, put
+\begin{equation}\label{divided}
+ u_{i,s}=
+ \frac{(x_i-b_{i,s}z)-(x_{i+1}-b_{i+1,s}z)}{D_s}.
+\end{equation}
+Otherwise put $u_{i,s}=0$. The symbol at stage $s$ keeps its value even if the number is crossed out later. A later exclusion provides new marked elements at \emph{every} subsequent stage. Taking the subgroup inside the vector space retains all relations between different denominators. Its word problem is uniformly decidable by rational arithmetic, and it is torsion-free.
+
+Use these rows as the blocks of Section~\ref{period}. In particular the distance code for $x_i$ is at least $i$. Consider an arbitrary finite image of order $h$ detecting the word for $z$. On the abelian image of the row use additive notation and form the list
+\[
+ r_i=\overline{x_i}-b_{i,h}\overline{z}
+ \qquad(0\le i\le h).
+\]
+We have $r_0=\overline z\ne0$ and $r_h=0$ by \eqref{tail} and \eqref{coherence}. Find $i<h$ with $r_i\ne r_{i+1}$. If $i$ is ever crossed out, choose $s\ge h$ at or after its exclusion. In the image, $D_s\overline{u_{i,s}}=0$. Equations \eqref{divided} and \eqref{coherence} then give $r_i=r_{i+1}$, a contradiction. Hence $i\in E_n$. This uses only the table and the marked generator images. In particular, \emph{one} separator query per row computes a choice. A size bound at the length of the word for $z$ bounds $\min E_n$ even without access to the table.
+
+\subsection{From any surviving index to all the required maps}
+Given $\lambda\in E_n$ and a prime $p$, consider the rational linear map into $\mathbb Q_p$ defined by
+\begin{equation}\label{step}
+ x_i\longmapsto \beta_i(p)+\mathbf 1_{i\le\lambda}.
+\end{equation}
+This map is injective by Lemma~\ref{independent}, since $x_0$ goes to $1$ and the other offsets are changed only by integers. It sends our subgroup into $\Z_p$. Indeed, whenever \eqref{divided} is used, $i\ne\lambda$, so the two step terms cancel. For each of the two offsets the error $\beta_j(p)-b_{j,s}$ is in $D_s^2\Z_p$, also when $p\nmid D_s$. Consequently the image of $u_{i,s}$ lies in $D_s\Z_p$. The square in the choice of precision pays for the division in \eqref{divided}. At $p=2$ and $s=1$, using only $D_1=6$ would give $b_{1,1}=0$ by the reduced prescription, since $\beta_1$ is zero modulo $2$ and $3$ at the respective primes. But $\beta_1(2)\equiv2\pmod4$. If $0$ has been excluded, the image of $u_{0,1}$ would then be odd.
+
+For a nonzero expression, clear its rational denominators by multiplying by a positive integer. Find a power $p^e$ detecting the resulting integral combination of the $x_i$ by successive residue tests. Lemma~\ref{independent} ensures termination. Reduction modulo the same power detects the original expression, since multiplying a zero residue cannot give a nonzero one. Only the positions
+\begin{equation}\label{positions}
+ x_i\quad(i\le\max(e,\lambda)),\qquad
+ u_{i,s}\quad(0\le i\le s<pe)
+\end{equation}
+can have nonzero images. Indeed $p^e\mid D_s$ for $s\ge pe$, and the offsets of later $x_i$ vanish. To compute a divided residue, work to precision $e+v_p(D_s)$ in the numerator, divide out the $p$-power and invert the remaining unit. The finite assignment therefore comes with a computable support bound, and it respects all relations because it is a reduction of a single additive map.
+
+In particular, to separate a word we first choose a nonzero block by rational arithmetic. A single query for $\lambda$ then suffices. No query is needed for a word detected outside the rows.
+
+For the size estimate there is no need to try candidate values of $\lambda$. Write the cleared nonzero expression as $\sum_{i=0}^r a_i x_i$. After applying \eqref{step}, the constant coefficient is $\sum_{i\le\lambda}a_i$, and all coefficients at positive indices are unchanged. The new coefficients are not all zero. Lemma~\ref{independent} therefore gives the common exponent
+\[
+ e=\left(\sum_{i=0}^r|a_i|+2^r+1\right)^2
+\]
+for \emph{every} step position. Given only $g(n)\ge\min E_n$, use this $e$ in \eqref{positions} and replace $\lambda$ there by $g(n)$. The witness with $\lambda=\min E_n$ is supported on that set. All rows to be queried for a ball are known from its words before any oracle call. Lemma~\ref{transfer} now gives the required bound. For uniform prime inputs the reverse transformations can fix $p=2$. This proves Theorem~\ref{product}.
+
+\section{What separation determines}\label{intrinsic}
+The order bound in Theorem~\ref{product} was obtained from one particular presentation of a choice problem as a product. We now show that even a different product of the same Medvedev degree gives the same bounding problem. We also determine how much freedom remains in the opposite direction.
+
+Write $L\le_{\rm M} K$ if one oracle algorithm turns each member of $K$ into a member of $L$. For a function $m:\N\to\N$ write
+\[
+ U_m=\{g:\N\to\N:\forall n\quad g(n)\ge m(n)\}.
+\]
+The function $m$ is \emph{lower semicomputable} if it has a computable increasing approximation, allowing equality at successive stages. This is precisely what one obtains as $m(n)=\min E_n$. Approximate the minimum by the first number still available at each stage. Conversely take $E_n=[m(n),\infty)\cap\N$, crossing out smaller numbers as the approximation increases.
+
+\begin{proposition}\label{recover}
+For a finitely generated residually finite group $G$ with decidable word problem, $\mathsf{Bound}(G)$ is, up to Medvedev equivalence, the greatest problem of the form $U_m$ reducible to $\mathsf{Find}(G)$. In particular a uniform reduction between the separation problems of two such groups gives a uniform reduction in the same direction between their bounding problems.
+
+There is also a conclusion about oracles without a uniformity requirement. An oracle $X$ computes an order bound for $G$ exactly when some $Y\ge_T X$ computes separators for $G$ and every total function computable from $Y$ has a pointwise majorant computable from $X$. In particular, the set $\Sep(G)$ determines $\Bnd(G)$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{product} it suffices for the first assertion to consider $P=\prod E_n$. We have $\mathsf{Maj}(P)\le_{\rm M}P$ by the identity map. Suppose a functional turns every member of $P$ into a majorant of $m$. Given $g\in\mathsf{Maj}(P)$, restrict attention to the compact box
+\[
+ K=\prod_n\{0,\ldots,g(n)\}.
+\]
+The part of $K$ outside $P$ is a union of effectively listed cylinders, and $K\cap P$ is nonempty. On input $j$ search for a finite cover of $K$ by those cylinders and cylinders witnessing convergence of the functional at $j$. A finite cover can be checked using finitely many values of $g$. Compactness gives termination. The largest output in this cover bounds $m(j)$, since some convergence cylinder covers a member of $K\cap P$. This gives $U_m\le_{\rm M}\mathsf{Maj}(P)$ without any effectiveness assumption on $m$.
+
+For the second assertion take an $X$-computable $g\in\mathsf{Maj}(P)$ and the same box. We give the relative hyperimmune-free basis argument \cite{JS}. Starting with $K\cap P$, keep a nested sequence of nonempty $X$-effectively closed subclasses, treating one functional with oracle $X\oplus Z$ at a time. If it diverges somewhere on some input, restrict to divergence on that input. Otherwise it is total throughout the current class. The finite cover argument just given, now relative to $X$, yields an $X$-computable function bounding its outputs on the class, and we keep the class unchanged. No effective choice between the cases is needed. Take $Z$ in the intersection and put $Y=X\oplus Z$. This gives the required oracle. Conversely such a $Y$ computes a bound by taking maxima over balls. Any $X$-computable majorant of that bound suffices.
+\end{proof}
+
+Write $\mathsf D$ for the binary diagonal problem in Section~1, using an acceptable enumeration of partial computable functions. Thus $d\in\mathsf D$ has values in $\{0,1\}$ and differs from $\varphi_j(j)$ whenever the latter is defined. A product of two problems below asks for a solution of each.
+
+\begin{theorem}\label{extreme}
+The possible bounding problems in Theorem~\ref{product} are precisely the $U_m$ for lower semicomputable $m$, up to Medvedev equivalence. For every such $m$, among groups with bounding problem equivalent to $U_m$, the least and greatest separation problems are respectively
+\[
+ U_m\qquad\text{and}\qquad U_m\times\mathsf D .
+\]
+Both extremes can be attained with the structural and prime restrictions of Theorem~\ref{product}.
+\end{theorem}
+\begin{proof}
+It remains to explain the upper bound and attainment. Given $g\in\mathsf{Maj}(P)$ and $d\in\mathsf D$, start on row $n$ with the interval $[0,g(n)]$. Split a nonsingleton interval into two nonempty halves labeled $0,1$. Compute an index $j$ for a program ignoring its input and waiting until one of the halves has been entirely crossed out. It outputs the label of that half, breaking ties in favor of $0$. Retain the half labeled $d(j)$. Whenever the original interval contains a survivor, at most one half can disappear, and $d(j)$ avoids that half. If both halves survive there is no need to learn this fact. Repeating gives a surviving singleton. The program uses only the row and the two finite halves as parameters, so the same $d$ works for every $g$.
+
+For the lower extreme take the tail rows $[m(n),\infty)\cap\N$. For the upper extreme interleave these rows with the binary diagonal rows. The new odd rows have minimum at most $1$ and do not change the bounding degree. Projection onto even and odd rows recovers both requested solutions. Apply Theorem~\ref{product} to the two products.
+\end{proof}
+
+For instance, let $C$ be a c.e.\ set and let $m(n)$ be the stage when $n$ enters $C$, with value $0$ if it never enters. A bound tells us how long to wait for each entry, and $C$ computes $m$. For the first group an oracle finds separators exactly when it computes $C$. For the second it must compute both $C$ and a binary diagonally noncomputable function, and these suffice. Taking $C$ computable already distinguishes the two groups.
+
+\section{Two elementary examples}\label{example}
+Continue to write $D_s=(s+2)!$. Let $E$ be a c.e.\ set, with an increasing computable enumeration by finite stages. For each $n$, use two variables $u_n,v_n$. Until $n$ enters $E$ there is no evidence that either is nonzero. If $n$ never enters, both are zero. At an entry at stage $s$, instead take an infinite cyclic group on $v_n$ with $u_n=D_s v_n$. Nontriviality is c.e., and the word problem has the degree of $E$. A promised separator is obtained by waiting for an active block with a nonzero coefficient after substitution. This works uniformly in $p$.
+
+Any size bound gives a decision procedure for $E$. Apply the bound to the length of the commutator representing $u_n$. If $n$ entered at stage $s$, the order of any separator of $u_n$ would have to exceed $s+2$, since every group of smaller or equal order is annihilated by the power $D_s$. Thus we need only check entry through the returned bound. Conversely $E$ computes a bound by inspecting the active blocks. This proves the assertion about the promise in Section~1, without the machinery of the full construction.
+
+A second example identifies a restriction of this method. Keep a nonzero element $z$ in every block and let $y=0$ in the absence of entry. At stage $s$ of entry impose $z=D_s y$ with $y$ free. A faithful action computes $E$ by finding a point moved by $z$ and testing whether $y$ moves it. Unfortunately, the factorial also forces every size bound to compute $E$. To isolate the action degree we need a sequence of large integral multipliers that stay visible in small finite groups. The next lemma makes this work for \emph{every} fixed linear combination of the marked elements.
+
+\section{Stable residues and finite computations}
+\subsection{A multiplier with persistent residues}
+For $e\ge1$ define the integer
+\[
+ T(p,e)=\sum_{j\ge0,\ j^2<e}p^{j^2}.
+\]
+Choose $N_s>s$ by the Chinese remainder theorem so that
+\begin{equation}\label{ns}
+ N_s\equiv T(p,s+1)\pmod{p^{s+1}}
+ \quad\text{for each prime }p\le s+2 .
+\end{equation}
+For definiteness take the least such integer. The following property replaces any need to recognize the final relations in a block.
+
+\begin{lemma}\label{slope}
+For integers $a,b$ not both zero and a prime $p$, one can find
+$1\le e\le (|a|+|b|+1)^2$ with
+\[
+ aT(p,e)+b\not\equiv0\pmod{p^e}.
+\]
+For every $s\ge pe$ we have
+\[
+ N_s\equiv T(p,e),\qquad D_s\equiv0\pmod{p^e}.
+\]
+In particular, $aN_s+b$ is detected by a fixed cyclic $p$-group for all sufficiently late $s$, with an effective cutoff.
+\end{lemma}
+
+\begin{proof}
+Put $k=|a|+|b|$ and $e=(k+1)^2$. Then $k<T(p,e)\le(k+1)p^{k^2}$. If $a\ne0$ the first inequality excludes cancellation, and if $a=0$ we have $b\ne0$. Using $k+1\le 2^k\le p^k$ we get
+\[
+ 0<|aT(p,e)+b|\le kT(p,e)
+     < p^{k^2+2k+1}.
+\]
+This proves the first assertion. One can also search upwards for the first working exponent. The congruence for $N_s$ follows from \eqref{ns}, since the extra terms are divisible by $p^e$. Finally $1,\ldots,s$ contain at least $e$ multiples of $p$ once $s\ge pe$, giving the assertion about $D_s$.
+\end{proof}
+
+Here is a use where even the time of entry can remain unknown. Suppose a triple $u,v,h$ is free unless an event occurs at stage $s$. In that event $v,h$ remain free and the relation is
+\begin{equation}\label{triple}
+ u=D_{\min(s,t)}N_s v +D_s h ,
+\end{equation}
+where $t$ is a known integer. Detect $a u+b v+c h$. If $(a,b)\ne(0,0)$, apply Lemma~\ref{slope} to $aD_t,b$ and take the resulting $e$. Test for entry through $\max(t,pe)$. In the absence of entry through that stage use
+\begin{equation}\label{late}
+ (u,v,h)\longmapsto (D_tT(p,e),1,0)\pmod{p^e}.
+\end{equation}
+The map is valid when there is no entry, and every later relation \eqref{triple} holds modulo $p^e$. The chosen word has nonzero image. If $a=b=0$ and $c\ne0$, choose $p^e>|c|$ and use $(0,0,1)$ after the same finite test. With early entry, substitute the known relation and reduce a nonzero coefficient of $v$ or $h$ modulo a sufficiently large power of $p$. These rules work without any oracle for the event.
+
+The two coefficients in \eqref{triple} have different jobs. The coefficient $D_s$ makes equality decidable in an active triple, since $a\ne0$ and $aD_s+c=0$ imply $s\le|c|$. The first coefficient supplies a fixed residue for every late entry. Replacing $N_s$ by $1$ would make the word $u-D_t v$ depend on the second coefficient alone. A late entry could then invalidate an arbitrarily large finite test for that word.
+
+\subsection{Two sources of information}
+Let $T,U,V$ be c.e.\ sets with $T\leT U\oplus V$, witnessed by a fixed computation of the characteristic function. Fix increasing finite stage approximations to all sets. For each pair $(n,r)$ use a block only when $n\notin T_r$ and the computation on input $n$ with the stage-$r$ oracles terminates within $r$ steps with answer $0$. We call this a \emph{negative test}. It is decidable whether a pair is used. Unused blocks are zero. For a used pair record the finite list of oracle queries, including the answers.
+
+The \emph{first change} is the first stage $t>r$ at which a recorded answer changes. Its side is $U$ or $V$, with a tie awarded to $U$. There may be no change. We will repeatedly use three facts.
+\begin{enumerate}
+\item If $n$ enters $T$ at stage $s$, every negative test has a first change. The change may occur \emph{after} $s$.
+\item If $n\notin T$, all sufficiently late tests are used and have no change. Indeed, the true halting computation uses finitely many bits which eventually stabilize.
+\item The oracle $U$ decides whether its side changes first and computes $t$ in that case. Compare the finitely many recorded $U$-answers with their final values. If they agree, monotonicity excludes a change on that side. Otherwise wait for the first such change, checking both enumerations along the way. The same procedure works with $V$ for its own side.
+\end{enumerate}
+The last fact avoids computing a modulus for the other oracle. In the construction below, even the presence of a marked coordinate will depend on which side changes first.
+
+\section{Building the four degrees}\label{build}
+Choose c.e.\ sets $W,A,F,B$ of the four degrees in Theorem~\ref{main}, assuming \eqref{joins}. In particular we have fixed reductions
+\begin{equation}\label{reductions}
+ A\leT W,\quad A\leT F,\quad
+ F\leT W\oplus B,\quad B\leT W\oplus F.
+\end{equation}
+Use four families of blocks in the group of Section~\ref{period}. Variables and relations belonging to different blocks are independent. A variable called absent is zero. We will always specify a free basis of each block, possibly by cases. In a known free abelian group of finite rank, any nonzero expression can be detected in a cyclic $p$-group by reducing one nonzero coordinate. When the rank or location is unknown we will make explicit how the relevant oracle circumvents the problem.
+
+\subsection{Word and action degrees}\label{wa}
+For each $n$ include a variable $w_n$, generating an infinite cyclic group when $n\in W$ and zero otherwise. Thus $W\leT\wt(G)$. Nonzero integer multiples can be recognized by waiting for activation. This gives promised separators and a computable sequence of regular actions, using the activated coordinates as they appear. For a size bound, allow the coordinate as if it were always present. The word problem here is decidable in $W$.
+
+For $A$ use a second block at each $n$, on $z,y$. If $n\notin A$ only $z$ is present and free. If $n\in A$ at stage $s$, take $y$ free with $z=N_s y$. In either case $z$ is nonzero. For $az+by$ with $a\ne0$ it suffices to check entry through $|b|$, since $N_s>s$. When $a=0$ and $b\ne0$ one waits for entry to confirm nontriviality. The oracle $A$ decides the full block, and hence $W$ decides its word problem and $F$ computes its separators.
+
+Every faithful action computes $A$. Search for a point moved by the word for $z$. If $y$ fixes that point then every power of $y$ fixes it, so $n\notin A$. If $y$ moves it then $n\in A$. Conversely $A$ suffices for the regular action of the projection retaining these blocks.
+
+There is a computable size bound independent of $A$. Include the free $z$ option. For a possible entry use Lemma~\ref{slope} on $a,b$ when these coefficients are not both zero. At late stages the assignment $y\mapsto1$, $z\mapsto T(p,e)$ suffices. For each of the finitely many earlier stages include a bound obtained by direct substitution whenever the result is nonzero. The two marked positions are fixed throughout. This gives the finite lists of Lemma~\ref{transfer}.
+
+\subsection{Forcing the separation degree}\label{Frow}
+Apply the negative tests with $(T,U,V)=(F,W,B)$. Fix a used pair $(n,r)$. There are two permanent variables $z,v$, a marker $y$ at a fixed position, and markers $y_j$ at positions with code at least $j$. Make $y$ present if $W$ changes first. Make $y_j$ present if $B$ changes first at stage $j$. All remaining markers are absent. At most one marker is present, denoted by $Y$ when it exists.
+
+If $n\notin F$, the present variables are free. If $n$ enters $F$ at $s$, there is exactly one present marker. Take $Y,v$ free and impose
+\begin{equation}\label{Flink}
+ z=N_sY+D_sv .
+\end{equation}
+Thus $z$ is nonzero on every used pair. The permanent position of $y$ and the moving position of the alternative marker reflect different access to the two oracles. A bound computed from $B$ can afford a position depending on the time of a $B$-change. It need not know when $W$ changes.
+
+\paragraph{Word problem.}
+Write the expression as $az+bv$ plus marker terms. If $a\ne0$, cancellation requires entry by stage $|b|$ because $aD_s+b$ must vanish. If such entry occurs, wait for the guaranteed first change and substitute. Otherwise the expression is nonzero. If $a=0$, the independent variables are $v$ and the present marker, if any. Presence is c.e., and $W$ decides it for every specified marker. For $y$ use the third fact about negative tests. For $y_j$ simply check the history through $j$. This gives a c.e.\ nonzero test and a $W$-decision procedure.
+
+\paragraph{Finding a separator with $F$.}
+For positive membership find $s$ and wait for the first change. Both the basis and all positions of the nonzero variables are now known. In the negative case use $z$ or $v$ if it has a nonzero coefficient, assigning every marker zero. For a sum of markers wait until one with nonzero coefficient becomes present. These are finite-support cyclic assignments.
+
+\paragraph{Reading $F$ from arbitrary separators.}
+On input $n$ run the positive enumeration in parallel with successive negative tests. For each used pair obtain a separator of $z$, of order $h$. Accept membership if $n\in F_h$. Otherwise evaluate $y$ and $y_j$ for $j<h$ in the table. If any of them survives, discard the test and continue. If none survives, answer $n\notin F$.
+
+Indeed, \eqref{tail} kills all the untested markers. An entry at $s>h$ would then kill $z$ by \eqref{Flink}, a contradiction. If there is no entry, eventually we encounter a test on which all markers are absent. Every invocation of the separator algorithm in this argument is on a nonidentity word. The argument works for arbitrary finite groups, with no restriction on their prime divisors.
+
+\paragraph{Bounding the order with $B$.}
+The oracle $B$ determines whether its side changes first, giving the exact moving position in that case. Otherwise only the fixed marker might occur. Allow all these possibilities, including absence when appropriate. This gives a known finite list of support sets. In the free case ordinary coordinate bounds suffice. In the relation case, write $c$ for the coefficient of the candidate $Y$, taking $c=0$ if it does not occur in the input. When $a\ne0$ apply Lemma~\ref{slope} to $a,c$. For entry at $s\ge pe$ send $(z,Y,v)$ to $(T(p,e),1,0)$ modulo $p^e$. Include the direct bounds for every earlier $s$. When $a=0$, use either nonzero coefficient of $Y,v$ and send $z$ to the corresponding residue from \eqref{Flink}. Its value may be unknown, but the exponent and the positions suffice for a bound.
+
+\paragraph{A computable action.}
+First kill all markers. The remaining variables $z,v$ are free in the absence of entry and satisfy $z=D_sv$ on entry. Their word problem is decidable by the same finite test using $|b|$. This projection might lose an entire direction. Restore it by enumerating first changes and including, for each, the projection retaining its whole block. Given that change the marker is known, and the word problem in this block is decidable even if membership in $F$ is unknown. For $a\ne0$ the finite test still applies, and for $a=0$ all remaining terms are in a known free basis. Together the projections separate this family. Lemma~\ref{transfer}(4) applies.
+
+\subsection{Forcing the degree of an order bound}\label{Brow}
+For the reverse reduction in \eqref{reductions}, put $(T,U,V)=(B,W,F)$. The problem has changed. We now want a \emph{large} order to be unavoidable, although a procedure using $F$ has to produce a valid map even if $B$ remains unknown. A single permanent element constrained to be divisible by $D_s$ on entry would force the separator procedure itself to compute $B$. We use two triples so that a change on the $W$ side can instead be discovered from the promise of nontriviality.
+
+For each used pair introduce triples $(u_i,v_i,h_i)$, $i=0,1$. Triple $1$ is always present. Triple $0$ is present exactly when $W$ changes first. Its three variables are zero otherwise. If $n\notin B$, all present variables are free. If $n$ enters $B$ at $s$, let $t$ be the first change. Choose $i=0$ if $W$ changed first, $i=1$ if $F$ changed first. On the chosen triple impose
+\begin{equation}\label{Brel}
+  u_i=D_{\min(s,t)}N_s v_i+D_s h_i ,
+\end{equation}
+leaving $v_i,h_i$ free. The other triple, if present, is free. In particular the chosen $u_i$ is nonzero. No decision about a first change is required to define the free case.
+
+\paragraph{Word problem and action.}
+Presence is c.e.\ and decidable with $W$. Inside a present triple the word problem is uniformly decidable without an oracle. If the coefficient $a$ of $u_i$ is zero, use the free pair $v_i,h_i$. Otherwise, with $c$ the coefficient of $h_i$, a cancellation requires $s\le|c|$. Check $B$ through that stage. If entry is seen, the first change is guaranteed, so wait for it and apply the appropriate relation. In particular this works on the permanent triple even when the changing side is still unknown. Enumerating the present triples and using their regular projections yields a computable faithful action on the corresponding factor.
+
+\paragraph{Finding a separator with $F$.}
+On triple $0$ wait for presence. This reveals $t$. On triple $1$ the oracle $F$ decides whether its side changes first. If it does not, this triple is free in every case. If it does, we learn $t$. On either potentially constrained triple use \eqref{late} and its pure $h_i$ variant, with the finite test through $\max(t,pe)$. When a word has components on both triples, run the single-triple procedures in parallel with their nonzero tests. Killing the other triple preserves every relation. This is the one place where a bound on an entry stage would be too much to ask of a separator algorithm. The stable map gives what the algorithm needs without that information.
+
+\paragraph{Bounding the order with $B$.}
+In the negative case allow the free triples, without asking whether triple $0$ is present. In the positive case wait for $s,t$, determine both triples and reduce the coefficients in their free bases. All positions are fixed in advance. This gives the finite lists of Lemma~\ref{transfer}(3).
+
+\paragraph{Reading $B$ from every order bound.}
+Run the positive enumeration in parallel with the used negative tests for $n$. On each test let $H$ be the larger of the two bounds returned at the word lengths of $u_0,u_1$. We can ask for both numbers even if $u_0$ is the identity. Inspect the enumerations through stage $\max(r,H)$. If $n$ has entered $B$, answer yes. If a recorded answer has changed, discard this test. In the remaining case answer no.
+
+For if entry occurred later, the first change would exist and both $s,t$ would exceed $H$. The right side of \eqref{Brel} is divisible by $D_{\min(s,t)}$, since $\min(s,t)\le s$. Hence the nonzero $u_i$ would die in \emph{every} finite group of order at most $H$. This contradicts the bound. For negative membership an unchanged test is eventually found, proving termination. Taking the minimum in \eqref{Brel} is essential to the proof. When $t<s$, a separator can be chosen using the known $t$. When $s<t$, the $h_i$ coefficient still gives the finite cancellation test.
+
+\subsection{Assembly}
+All constructions use one computable allocation of the four families to reserved positions. For any word only finitely many block expressions require attention. The preceding word tests give a co-c.e.\ word problem decidable in $W$, and the variables $w_n$ give the reverse reduction. The regular projections for the four families, together with the free coordinates, give an $A$-computable faithful action. The point test in Section~\ref{wa} recovers $A$ from every faithful action.
+
+The cyclic assignments are computable under the nonidentity promise with oracle $F$ because $A\leT F$. They work uniformly for all primes. The lists of numerical bounds are computable with $B$ alone, again uniformly. Lemma~\ref{transfer} gives the two upper bounds. The tests of Sections~\ref{Frow} and~\ref{Brow} recover $F$ and $B$ from any corresponding solution, even when arbitrary finite groups are allowed. A solution for one prime is also a solution for unrestricted finite groups. Since the construction is independent of $p$, all the asserted cones agree with their prime-restricted versions. The structural assertions follow from Section~\ref{period}. This completes the proof of Theorem~\ref{main}.
+
+\section{Scope of the checks}
+The accompanying Lean files verify 54 statements in eight proof modules. They cover the adjacent change test for Theorem~\ref{product}, the sparse digit estimate including the occurrence of each valuation and the common precision for all step positions, the root test, the invisible tail of a factorial sequence, signed isolation at a prime-power period, the finite bilinear multiplication and commutator formulas, the affine residue estimate, and the finite inequalities behind the two negative tests. In particular, the late-relation calculation uses the safe cutoff $pe$ for modulus $p^e$. The formal statements use finite traces or algebraic data as inputs. In particular, the common precision is verified for the truncated integral sum. The reductions between oracles, the cone-avoidance argument, the construction over the $p$-adic integers and the assembly of the infinite groups are proved in the text. Two programs check finite examples, including both orders of the two stages, small cyclic models, consistency across precisions and evaluation before and after clearing denominators.
+
+\section*{Acknowledgment}
+Zirun Nie set the research direction and asked for explicit checks of the hypotheses in the formal and written arguments. Astra, the OpenAI Codex assistant, selected the problem, devised the constructions and proofs, reviewed the related work, wrote the manuscript and the verification files, and ran the checks. A finite test during this work led Astra to correct the cutoff used in the late-relation argument.
+
+\begin{thebibliography}{99}
+\bibitem{Tian} G. Barmpalias, N. Bazhenov, C. T. Chong, W. Dai, S. Gao, J. L. Goh, J. He, K. M. Ng, A. Nies, T. Slaman, R. Thornton, W. Wang, J. Yu and L. Yu,
+\emph{Open problems in computability theory and descriptive set theory},
+\href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972} (2025), Section 6, Problem 15.
+\bibitem{DR} A. Darbinyan, with an appendix by A. Darbinyan and E. Rauzy,
+\emph{A robust family of residually finite groups, spectra of residual finiteness growth, computability properties, and other applications},
+\href{https://arxiv.org/abs/2508.11973}{arXiv:2508.11973} (2025), Theorem 1.10 and Sections 11--12.
+\bibitem{GH} sntntHb, \emph{Affirmative resolution of Andre Nies's Problem 15(a)}, Lean 4 repository, \href{https://github.com/sntntHb/nies-prob15a-computable-profinite-wp-lean4}{nies-prob15a-computable-profinite-wp-lean4}, accessed 16 December 2026.
+\bibitem{Hall} P. Hall, \emph{Finiteness conditions for soluble groups}, Proc. London Math. Soc. (3) \textbf{4} (1954), \href{https://doi.org/10.1112/plms/s3-4.1.419}{419--436}.
+\bibitem{HK} K. Higuchi and T. Kihara, \emph{Inside the Muchnik degrees II: The degree structures induced by the arithmetical hierarchy of countably continuous functions}, \href{https://arxiv.org/abs/1309.1937}{arXiv:1309.1937} (2013).
+\bibitem{JS} C. G. Jockusch, Jr. and R. I. Soare, \emph{$\Pi^0_1$ classes and degrees of theories},
+Trans. Amer. Math. Soc. \textbf{173} (1972), 33--56.
+\bibitem{Med} Yu. T. Medvedev, \emph{Degrees of difficulty of mass problems}, Dokl. Akad. Nauk SSSR \textbf{104} (1955), 501--504 (Russian).
+\bibitem{MS} A. Morozov and P. Schupp, \emph{Computable permutations and word problems}, Enseign. Math. \textbf{64} (2018), \href{https://doi.org/10.4171/LEM/64-1/2-6}{143--160}.
+\bibitem{Rau} E. Rauzy, \emph{Obstruction to a Higman embedding theorem for residually finite groups with solvable word problem}, J. Group Theory \textbf{24} (2021), \href{https://doi.org/10.1515/jgth-2020-0030}{445--452}.
+\end{thebibliography}
+\end{document}

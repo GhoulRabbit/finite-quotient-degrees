@@ -1,0 +1,71 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Orbit/Gates.lean  SHA-256 d3d02bea7d4cd24fccd334001eefc0befa748fe0d081214d154f55e3fdbe4c88
+Orbit/Slope.lean  SHA-256 65db7b226ce7e9be014746eb340bb05a5b495888033e6d094ea082eb3d3923c2
+Orbit/Choice.lean  SHA-256 2d26debeebe31dddc8c32ba398ef23cda86b2d8129bda0be52fc9d9be3193adc
+Orbit/Circulant.lean  SHA-256 925887338dba4d89a21791ee7490bee3764a8fc9ccf64aeec2d5a890473836a4
+Orbit/Cutoff.lean  SHA-256 e28742bb75df2d2bba5a541cbddfffac40bb61b0e80f3ac329dd9bc29b822cbb
+Orbit/Period.lean  SHA-256 c391d37d1b885942b1da16703656deb81e080bc6510b68a0e5cfaad25d5c7e8b
+Orbit/Sparse.lean  SHA-256 fb9b0b0da7367086c21d9c2cde991441a6fda5bb84631c9541a06f43fe80e4cf
+Orbit/Stages.lean  SHA-256 77b5fa2b01c4a0742997f6925a0e767db0ac35c433482420da7c6df9fb4233ee
+Orbit.lean  SHA-256 2a8aaa9a8dba93c5326dae3b33c4492dfb61806a4c1daa3e951a66921bcde03b
+
+Orbit.root_moves  [propext]
+Orbit.read_marker  [Classical.choice, Quot.sound, propext]
+Orbit.factorial_kills  [Classical.choice, Quot.sound, propext]
+Orbit.far_marker  [Classical.choice, Quot.sound, propext]
+Orbit.detects_one  [Classical.choice, Quot.sound, propext]
+Orbit.no_hidden_marker  [Classical.choice, Quot.sound, propext]
+Orbit.bound_reads_min  [Classical.choice, Quot.sound, propext]
+Orbit.digit_bounds  [Quot.sound, propext]
+Orbit.stable_digit  [Classical.choice, Quot.sound, propext]
+Orbit.affine_witness  [Quot.sound, propext]
+Orbit.protected_residue  [Classical.choice, Quot.sound, propext]
+Orbit.first_jump  [Classical.choice, Quot.sound, propext]
+Orbit.reduce_order  [Classical.choice, Quot.sound, propext]
+Orbit.residual_stable  [Classical.choice, Quot.sound, propext]
+Orbit.equal_if_removed  [Classical.choice, Quot.sound, propext]
+Orbit.recover_choice  [Classical.choice, Quot.sound, propext]
+Orbit.step_away  [Quot.sound, propext]
+Orbit.step_here  [Classical.choice, Quot.sound, propext]
+Orbit.Circulant.left  [Quot.sound, propext]
+Orbit.Circulant.right  [Quot.sound, propext]
+Orbit.Circulant.cocycle  [Quot.sound, propext]
+Orbit.Circulant.invariant  [Classical.choice, Quot.sound, propext]
+Orbit.Circulant.assoc  [Quot.sound, propext]
+Orbit.Circulant.inverse  [Quot.sound, propext]
+Orbit.Circulant.shift_prod  [Classical.choice, Quot.sound, propext]
+Orbit.Circulant.shift_shift  [Quot.sound, propext]
+Orbit.Circulant.times_assoc  [Classical.choice, Quot.sound, propext]
+Orbit.Circulant.times_id  [Quot.sound, propext]
+Orbit.Circulant.id_times  [Quot.sound, propext]
+Orbit.Circulant.times_inverse  [Classical.choice, Quot.sound, propext]
+Orbit.Circulant.on_units  [Classical.choice, Quot.sound, propext]
+Orbit.Circulant.signed  [Classical.choice, Quot.sound, propext]
+Orbit.short_cutoff_fails  [propext]
+Orbit.factorial_power  [Quot.sound, propext]
+Orbit.late_factorial  [Quot.sound, propext]
+Orbit.compatible_tail  [Quot.sound, propext]
+Orbit.separate_factorials  [Classical.choice, Quot.sound, propext]
+Orbit.partial_bound  [propext]
+Orbit.partial_zero  [Classical.choice, Quot.sound, propext]
+Orbit.partial_stable  [Classical.choice, Quot.sound, propext]
+Orbit.earlier_zero  [Classical.choice, Quot.sound, propext]
+Orbit.sparse_witness  [Classical.choice, Quot.sound, propext]
+Orbit.next_position  [Classical.choice, Quot.sound, propext]
+Orbit.digit_position  [Classical.choice, Quot.sound, propext]
+Orbit.ordered_precision  [Classical.choice, Quot.sound, propext]
+Orbit.prefix_bound  [propext]
+Orbit.weight_mono  []
+Orbit.weight_entry  []
+Orbit.step_precision  [Classical.choice, Quot.sound, propext]
+Orbit.sound_cut  [Quot.sound, propext]
+Orbit.negative_test  [Quot.sound, propext]
+Orbit.negative_separator  [Classical.choice, Quot.sound, propext]
+Orbit.valid_even_late  [propext]
+Orbit.cancellation_window  [Quot.sound, propext]
+
+8 proof modules, one aggregate import, 54 theorems.
+Exit status 0.

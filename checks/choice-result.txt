@@ -1,0 +1,7 @@
+divided coordinates and two extra digits: 18438
+explicit precision, all tested step positions: 9360
+finite lists with a visible first entry: 41592
+rational versus marked expressions: 2400
+residue at arbitrary group order: 16376
+step changes: 1520
+PASS

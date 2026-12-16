@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint as shown in preferred-citation."
+type: software
+title: "Finding finite quotients and bounding their size (Lean and finite checks)"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: Qiuzhen College, Tsinghua University
+date-released: "2026-12-16"
+version: "1.0"
+url: "https://ghoulrabbit.github.io/finite-quotient-degrees/"
+repository-code: "https://github.com/GhoulRabbit/finite-quotient-degrees"
+preferred-citation:
+  type: unpublished
+  title: "Finding finite quotients and bounding their size"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  version: "1.0"
+  url: "https://ghoulrabbit.github.io/finite-quotient-degrees/paper.pdf"
+keywords:
+  - residual finiteness
+  - effective residual finiteness
+  - mass problems
+  - computable permutation groups
+  - Turing degrees
+  - Medvedev degrees

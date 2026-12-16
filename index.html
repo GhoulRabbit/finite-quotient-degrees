@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding finite quotients and bounding their size | Zirun Nie</title>
+<link rel="canonical" href="https://ghoulrabbit.github.io/finite-quotient-degrees/">
+<meta name="citation_title" content="Finding finite quotients and bounding their size">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/finite-quotient-degrees/paper.pdf">
+<meta name="description" content="Nies Problem 15 and effective residual finiteness. Which oracles find finite quotients, bound their orders and compute faithful actions? Classifications for two-generator torsion-free groups.">
+<style>
+:root{color-scheme:light;--ink:#181d23;--soft:#475563;--link:#174d77;--line:#d4d9df}
+body{margin:0;color:var(--ink);font:1.16rem/1.62 Georgia,"Times New Roman",serif;background:#fff}
+main{max-width:44rem;margin:auto;padding:clamp(1.35rem,5vw,4.6rem) max(5vw,1rem)}
+h1{font-size:clamp(2.15rem,5.7vw,3.35rem);line-height:1.09;letter-spacing:-.022em;margin:.6em 0 .42em;font-weight:600}
+h2{font-size:1.42em;line-height:1.24;margin:1.48em 0 .52em}
+p{margin:.72em 0}a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:.06em}
+a:hover,a:focus-visible{text-decoration-thickness:.14em}
+.journal,nav,footer{font:500 .92rem/1.55 system-ui,sans-serif;color:var(--soft)}
+.journal{font-size:.79rem;letter-spacing:.075em;text-transform:uppercase}
+nav{padding:1.12rem 0;border-block:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.64rem 1.45rem;margin:1.65rem 0 1.45rem}
+nav a{font-weight:600} .lead{font-size:1.15em;line-height:1.4}
+.eq{font-size:1.08em;text-align:center;word-spacing:.19em;margin:1.1em 0}
+[lang=zh-Hans]{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.85;font-size:.96em}
+footer{font-size:.88rem;border-top:1px solid var(--line);margin-top:2.3rem;padding:1rem 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<header><div class="journal">Mathematical preprint &ensp;·&ensp; Version 1.0 &ensp;·&ensp; 16 December 2026</div>
+<h1>Finding finite quotients and bounding their size</h1>
+<p>Zirun Nie &ensp;·&ensp; Qiuzhen College, Tsinghua University</p>
+<nav aria-label="Paper and materials"><a href="paper.pdf">Full paper · PDF</a><a href="https://github.com/GhoulRabbit/finite-quotient-degrees/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/finite-quotient-degrees/blob/v1.0/paper.tex">Source</a><a href="https://github.com/GhoulRabbit/finite-quotient-degrees/blob/v1.0/lean/README.md">Lean proofs</a><a href="#zh" lang="zh-Hans">中文</a></nav></header>
+<p class="lead">If residual finiteness growth has a computable upper bound, how hard can it be to find a finite quotient separating a nonidentity word?</p>
+<p>There are finitely many marked tables of a given size. Each has to preserve all the relations of the group. A failed relation can be found by search when the word problem is decidable. A valid table may never be the last one left.</p>
+<h2>Finding a quotient and bounding its order</h2>
+<p>Consider nonempty sets of natural numbers, one per row, whose exclusions can be listed uniformly. With decidable word problem, separating words and bounding the orders required are exactly as hard, under uniform reductions, as choosing a survivor on every row and bounding the least survivor on every row. Theorem 1.1 realizes every such pair.</p>
+<p>For any given bounding problem, the easiest separation problem has the same Medvedev degree. The hardest requires in addition a binary diagonally noncomputable function. See Section 4.</p>
+<h2>Four degrees</h2>
+<p>Let <i>w</i> be the degree of a co-c.e. word problem and <i>a</i>, <i>f</i>, <i>b</i> the least oracle degrees for a faithful permutation action, separation under a nonidentity promise and an upper bound. Theorem 1.2 realizes exactly the computably enumerable quadruples satisfying</p>
+<div class="eq"><i>a</i> ≤ <i>w</i> &nbsp; <i>a</i> ≤ <i>f</i> &nbsp; <i>w</i> ∨ <i>f</i> = <i>w</i> ∨ <i>b</i>.</div>
+<p>Both constructions use torsion-free two-generator groups with a class-two nilpotent normal subgroup and infinite cyclic quotient. They work simultaneously for finite <i>p</i>-group targets at every prime.</p>
+<p>For the original questions and previous examples see <a href="https://arxiv.org/pdf/2507.03972#page=6">Nies, Problem 15</a> and <a href="https://arxiv.org/pdf/2508.11973#page=42">Darbinyan and Rauzy, Sections 11–12</a>.</p>
+<section id="zh" lang="zh-Hans"><h2>寻找有限商与估计商群阶的计算难度</h2>
+<p>剩余有限增长函数有可计算上界时，寻找有限商还会有多难？已知字问题可判定，寻找有限商与给出阶的上界，分别等价于在每行选出一个幸存的自然数、给出每行最小幸存数的上界。只要能统一枚举各行划掉的数，且每行至少保留一个数，任意这样的选择问题都可以实现。</p>
+<p>另一条定理刻画字问题、忠实置换作用、在非平凡输入上寻找有限商以及估计所需阶的四个可枚举图灵度。全文从 Nies 第 15 题和已有反例出发，同一构造同时适用于所有素数。</p></section>
+<footer>
+<p>Nie, Zirun. <i>Finding finite quotients and bounding their size</i>. Preprint, version 1.0, 16 December 2026. <a href="https://github.com/GhoulRabbit/finite-quotient-degrees/blob/v1.0/CITATION.cff">Citation</a> · <a href="https://github.com/GhoulRabbit/finite-quotient-degrees/archive/refs/tags/v1.0.zip">Download source archive</a></p>
+<p>The manuscript records Astra’s contributions. The <a href="https://github.com/GhoulRabbit/finite-quotient-degrees/blob/v1.0/lean/verification.txt">54 formal results</a> cover local steps of the proofs. The full classifications are proved in the paper.</p>
+</footer></main></body></html>
