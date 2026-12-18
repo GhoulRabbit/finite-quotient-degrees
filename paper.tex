@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -36,15 +32,21 @@
 \newcommand{\lift}{\mathcal G}
 \newcommand{\ol}[1]{\overline{#1}}
 \hypersetup{pdftitle={Finding finite quotients and bounding their size},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Finding finite quotients and bounding their size\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-{\small 16 December 2026 \quad Version 1.0}\par
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 16 December 2026
 \end{center}
-
-\begin{center}\textbf{Abstract}\end{center}
-\noindent For a finitely generated residually finite group, we compare finding finite quotients that detect nonidentity words with bounding the orders of such quotients. When the word problem is decidable, we characterize both tasks up to uniform reductions. They are precisely the problems of choosing a surviving number in each of a sequence of rows with computably enumerable exclusions and of bounding the least surviving numbers, respectively. We show that the first problem determines the second, and identify the easiest and hardest separation problems for each possible bounding problem. For co-c.e.\ word problems we classify the joint possibilities for four prescribed computably enumerable Turing degrees, those of the word problem, a faithful permutation action, separation under a nonidentity promise, and an order bound. Two inequalities and a join equality suffice. In both theorems we construct two-generator torsion-free groups with a class-two nilpotent normal subgroup and infinite cyclic quotient. The same groups realize the prescribed computational problems with finite $p$-group targets for every prime $p$.
+\noindent\textbf{Abstract.}
+For a finitely generated residually finite group, we compare finding finite quotients that detect nonidentity words with bounding the orders of such quotients. When the word problem is decidable, we characterize both tasks up to uniform reductions. They are precisely the problems of choosing a surviving number in each of a sequence of rows with computably enumerable exclusions and of bounding the least surviving numbers, respectively. We show that the first problem determines the second, and identify the easiest and hardest separation problems for each possible bounding problem. For co-c.e.\ word problems we classify the joint possibilities for four prescribed computably enumerable Turing degrees, those of the word problem, a faithful permutation action, separation under a nonidentity promise, and an order bound. Two inequalities and a join equality suffice. In both theorems we construct two-generator torsion-free groups with a class-two nilpotent normal subgroup and infinite cyclic quotient. The same groups realize the prescribed computational problems with finite $p$-group targets for every prime $p$.
 
 \section{Four computations on a marked group}
 Suppose that a word $u$ in a finitely generated group survives in some group of order at most a million. We can list every multiplication table of that size or smaller, mark each table by images of the generators, and discard the markings that kill $u$. The remaining difficulty is to recognize a marking that respects \emph{every} relation of the given group. Even when the word problem is decidable, successive tests may leave us indefinitely with several candidates.
